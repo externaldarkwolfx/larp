@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0c0b10" />
+    <meta name="description" content="MINXY.WIN personal profile" />
+    <title>MINXY.WIN (@MINXY.WIN)</title>
+    <link rel="stylesheet" href="./_next/static/chunks/81572c089d5ef084.css" />
+    <link rel="stylesheet" href="./_next/static/chunks/3d922c55a8804d25.css" />
+    <link rel="stylesheet" href="./_next/static/chunks/83bee03897a8d349.css" />
+    <link rel="stylesheet" href="./_next/static/chunks/838efb0072cecc78.css" />
+    <link rel="stylesheet" href="./_next/static/chunks/03c2af494ece87fc.css" />
+    <style>
+      :root { --text-color:#d8d8d8; --name-color:#fff; --theme-color:#fff; }
+      html { scroll-behavior: smooth; }
+      body { margin: 0; min-height: 100svh; overflow-x: hidden; background: #09090b; color: var(--text-color); }
+      .profile-page { position: relative; min-height: 100svh; width: 100%; font-family: Cinzel, Georgia, serif; }
+      .profile-background { position: fixed; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .35; }
+      .profile-background-shade { position: fixed; z-index: -1; inset: 0; background: radial-gradient(circle at 50% 25%, transparent 0, rgba(0,0,0,.12) 48%, rgba(0,0,0,.78) 100%), linear-gradient(180deg, rgba(0,0,0,.08), rgba(0,0,0,.42)); }
+      .profile-dots { position: fixed; z-index: 0; inset: 0; pointer-events: none; opacity: .24; background-image: url('./overlays/dots.png'); background-repeat: repeat; }
+      .profile-content { position: relative; z-index: 2; width: min(1000px, calc(100% - 24px)); margin: 0 auto; }
+      .profile-section { display: flex; min-height: 100svh; flex-direction: column; justify-content: center; padding: 48px 0; }
+      .profile-header { align-items: center; text-align: center; }
+      .profile-identity { display: flex; flex-direction: column; align-items: center; }
+      .profile-avatar { width: 140px; height: 140px; overflow: hidden; border: 1.5px solid rgba(255,255,255,.18); border-radius: 26px; box-shadow: 0 18px 55px rgba(0,0,0,.38); }
+      .profile-avatar img { width: 100%; height: 100%; object-fit: cover; }
+      .profile-name { margin: 16px 0 0; color: var(--name-color); font-family: "Dancing Script", cursive; font-size: clamp(38px, 8vw, 52px); font-weight: 500; letter-spacing: 2px; }
+      .profile-socials { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; margin-top: 24px; }
+      .profile-social { display: grid; width: 48px; height: 48px; place-items: center; border-radius: 50%; color: #fff; filter: drop-shadow(0 0 5px rgba(255,255,255,.8)); transition: transform .2s, background .2s; }
+      .profile-social:hover { transform: translateY(-3px) scale(1.05); background: rgba(255,255,255,.08); }
+      .profile-social svg { width: 40px; height: 40px; fill: currentColor; }
+      .scroll-more { position: absolute; bottom: 18px; left: 50%; display: flex; align-items: center; flex-direction: column; transform: translateX(-50%); opacity: .5; font-size: 13px; animation: profile-bounce 1.8s ease-in-out infinite; }
+      @keyframes profile-bounce { 0%,100% { transform: translate(-50%,0); } 50% { transform: translate(-50%,8px); } }
+      .section-title { margin: 0 0 16px; color: #fff; font-size: 20px; font-weight: 600; }
+      .about-card { padding: 24px; border: 1.5px solid rgba(255,255,255,.05); border-radius: 25px; background: rgba(255,255,255,.05); backdrop-filter: blur(8px); }
+      .about-card h1 { margin: 0; font-family: Georgia, serif; font-size: 22px; }
+      .profile-cards { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px; margin-top: 16px; }
+      .profile-card { display: flex; min-height: 118px; align-items: center; gap: 14px; padding: 18px; border: 1.5px solid rgba(255,255,255,.12); border-radius: 24px; background: rgba(0,0,0,.5); color: var(--text-color); text-decoration: none; backdrop-filter: blur(20px); transition: transform .2s, border-color .2s, background .2s; }
+      .profile-card:hover { transform: translateY(-3px); border-color: rgba(255,255,255,.4); background: rgba(0,0,0,.68); }
+      .profile-card-icon { display: grid; width: 52px; height: 52px; flex: 0 0 52px; place-items: center; border: 1px solid rgba(255,255,255,.14); border-radius: 16px; background: rgba(255,255,255,.06); }
+      .profile-card-icon svg { width: 24px; height: 24px; fill: #fff; }
+      .profile-card-copy { display: grid; min-width: 0; gap: 5px; }
+      .profile-card-name { color: #fff; font-size: 16px; font-weight: 600; }
+      .profile-card-handle { opacity: .65; font: 12px monospace; }
+      .profile-card-action { margin-left: auto; color: #fff; font-size: 12px; opacity: .75; }
+      .link-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; }
+      .link-card { position: relative; display: flex; height: 200px; align-items: flex-end; padding: 16px; overflow: hidden; border: 1.5px solid rgba(255,255,255,.05); border-radius: 25px; background: rgba(255,255,255,.05); color: #fff; text-decoration: none; backdrop-filter: blur(8px); transition: transform .2s, border-color .2s; }
+      .link-card:hover { transform: translateY(-4px); border-color: rgba(255,255,255,.32); }
+      .link-card-icon { position: absolute; top: 16px; left: 16px; display: grid; width: 64px; height: 64px; place-items: center; border: 1.5px solid rgba(255,255,255,.05); border-radius: 25px; background: rgba(255,255,255,.05); }
+      .link-card-icon svg { width: 35px; height: 35px; fill: #fff; }
+      .link-card-name { font-size: 20px; font-weight: 600; }
+      .bottom-meta { position: fixed; z-index: 3; bottom: 16px; left: 16px; display: flex; gap: 16px; align-items: center; color: #fff; font-size: 14px; }
+      .reveal { opacity: 0; transform: translateY(20px); transition: opacity .7s ease, transform .7s ease; }
+      .reveal.is-visible { opacity: 1; transform: translateY(0); }
+      .profile-header .reveal { transform: scale(.78); }
+      .profile-header .reveal.is-visible { transform: scale(1); }
+      @media (max-width:700px) {
+        .profile-cards, .link-grid { grid-template-columns: 1fr; }
+        .profile-section { min-height: auto; padding: 90px 0 64px; }
+        .profile-header { min-height: 100svh; }
+        .bottom-meta { position: absolute; bottom: 8px; flex-wrap: wrap; }
+      }
+      @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } .reveal { opacity:1; transform:none; } .scroll-more { animation:none; } }
+    </style>
+  </head>
+  <body>
+    <main class="profile-page">
+      <img class="profile-background" src="./_next/static/visual-preview-night-v27z87.avif" alt="" />
+      <div class="profile-background-shade"></div>
+      <div class="profile-dots"></div>
+
+      <div class="profile-content">
+        <section class="profile-section profile-header" id="home">
+          <div class="profile-identity reveal">
+            <div class="profile-avatar"><img src="https://yura.lol/uploads/avatar/temp_image_6716e087-3ec9-4975-9133-0529f4eff004-2nxn3q.webp" alt="MINXY.WIN avatar" referrerpolicy="no-referrer" /></div>
+            <h1 class="profile-name">MINXY.WIN</h1>
+            <div class="profile-socials">
+              <a class="profile-social" href="https://github.com/externaldarkwolfx" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
+              <a class="profile-social" href="https://tiktok.com/@lostroxy_zzz" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a>
+            </div>
+          </div>
+          <div class="scroll-more"><span>Scroll for more</span><span aria-hidden="true">↓</span></div>
+        </section>
+
+        <section class="profile-section" id="about">
+          <h2 class="section-title reveal">About Me</h2>
+          <div class="about-card reveal"><h1>DECOMPILEDDDD</h1></div>
+          <div class="profile-cards reveal">
+            <a class="profile-card" href="https://tiktok.com/@lostroxy_zzz" target="_blank" rel="noopener noreferrer">
+              <span class="profile-card-icon"><svg viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></span>
+              <span class="profile-card-copy"><span class="profile-card-name">lostroxy_zzz</span><span class="profile-card-handle">@lostroxy_zzz</span></span><span class="profile-card-action">View profile ↗</span>
+            </a>
+            <a class="profile-card" href="https://github.com/externaldarkwolfx" target="_blank" rel="noopener noreferrer">
+              <span class="profile-card-icon"><svg viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></span>
+              <span class="profile-card-copy"><span class="profile-card-name">externaldarkwolfx</span><span class="profile-card-handle">@externaldarkwolfx</span></span><span class="profile-card-action">View profile ↗</span>
+            </a>
+          </div>
+        </section>
+
+        <section class="profile-section" id="links">
+          <h2 class="section-title reveal">Links</h2>
+          <div class="link-grid reveal">
+            <a class="link-card" href="https://tiktok.com/@lostroxy_zzz" target="_blank" rel="noopener noreferrer"><span class="link-card-icon"><svg viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></span><span class="link-card-name">TikTok</span></a>
+            <a class="link-card" href="https://github.com/externaldarkwolfx" target="_blank" rel="noopener noreferrer"><span class="link-card-icon"><svg viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></span><span class="link-card-name">GitHub</span></a>
+          </div>
+        </section>
+      </div>
+
+      <div class="bottom-meta" aria-label="Profile details"><span>👁 24</span><span>📍 Earth</span><span>💼 Lumina External DEV</span></div>
+    </main>
+    <script>
+      const revealItems = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+        revealItems.forEach((item) => observer.observe(item));
+      } else {
+        revealItems.forEach((item) => item.classList.add('is-visible'));
+      }
+    </script>
+  </body>
+</html>

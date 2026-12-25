@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0c0b10" />
+    <meta name="description" content="A little corner of the internet for MINXY.WIN." />
+    <meta property="og:title" content="MINXY.WIN — about me" />
+    <meta property="og:description" content="A little corner of the internet for MINXY.WIN." />
+    <title>MINXY.WIN — about me (backup design)</title>
+    <link rel="preconnect" href="https://yura.lol" />
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="content.js"></script>
+    <script defer src="script.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="backdrop" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <a class="wordmark" href="#home" aria-label="MINXY.WIN home">M<span>.</span></a>
+      <nav class="nav" aria-label="Main navigation">
+        <a class="nav-link is-active" href="#home">Home</a>
+        <a class="nav-link" href="#about">About</a>
+        <a class="nav-link" href="#links">Links</a>
+      </nav>
+      <span class="status"><span class="status-dot"></span> Around &amp; online</span>
+    </header>
+
+    <main id="main">
+      <section class="hero section-wrap" id="home" aria-labelledby="hero-title">
+        <div class="hero-copy reveal">
+          <p class="eyebrow"><span class="eyebrow-line"></span> A PERSONAL CORNER OF THE INTERNET</p>
+          <div class="portrait" aria-label="Profile picture">
+            <span class="portrait-fallback" aria-hidden="true">MW</span>
+            <img id="avatar" src="https://yura.lol/uploads/avatar/temp_image_6716e087-3ec9-4975-9133-0529f4eff004-2nxn3q.webp" alt="MINXY.WIN profile picture" referrerpolicy="no-referrer" />
+          </div>
+          <h1 id="hero-title">MINXY<span class="name-dot">.</span>WIN</h1>
+          <p class="hero-description" id="tagline"></p>
+          <div class="hero-actions" id="social-links" aria-label="Social profiles"></div>
+          <a class="scroll-cue" href="#about"><span>Scroll to explore</span><span class="scroll-arrow" aria-hidden="true">↓</span></a>
+        </div>
+        <div class="hero-side reveal" aria-label="Quick details">
+          <span class="side-index">01 / 03</span>
+          <p class="side-label">CURRENTLY</p>
+          <p class="side-value" id="occupation"></p>
+          <span class="side-rule"></span>
+          <p class="side-label">BASED IN</p>
+          <p class="side-value" id="location"></p>
+          <span class="side-note">Nice to meet you <span aria-hidden="true">✳</span></span>
+        </div>
+      </section>
+
+      <section class="content-section section-wrap" id="about" aria-labelledby="about-title">
+        <div class="section-heading reveal">
+          <p class="eyebrow"><span class="eyebrow-line"></span> A LITTLE INTRODUCTION</p>
+          <h2 id="about-title">About <span>me.</span></h2>
+        </div>
+        <article class="about-card reveal">
+          <span class="card-index">01</span>
+          <p id="about-copy"></p>
+          <span class="about-spark" aria-hidden="true">✳</span>
+        </article>
+      </section>
+
+      <section class="content-section links-section section-wrap" id="links" aria-labelledby="links-title">
+        <div class="section-heading reveal">
+          <p class="eyebrow"><span class="eyebrow-line"></span> FIND ME ELSEWHERE</p>
+          <h2 id="links-title">My <span>links.</span></h2>
+        </div>
+        <div class="link-grid" id="link-cards"></div>
+      </section>
+    </main>
+
+    <footer class="footer section-wrap">
+      <span>MINXY.WIN</span>
+      <span>Made with care · <span id="year"></span></span>
+      <a href="#home">Back to top ↑</a>
+    </footer>
+  </body>
+</html>
